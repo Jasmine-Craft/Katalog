@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jasmine Craft — Katalog Online Custom Bagcharm &amp; Ganci</title>
 
-  <!-- Memuat Tailwind CSS via CDN -->
+  <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Memuat Font Inter dari Google Fonts -->
@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
-    // Konfigurasi palet warna pastel butik handmade Jasmine Craft
+    // Konfigurasi palet warna butik handmade pastel Jasmine Craft
     tailwind.config = {
       theme: {
         extend: {
@@ -22,14 +22,16 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            pastel: {
-              cream: '#FFFBF7',
-              creamDark: '#F7EFE8',
-              rose: '#D96B8A',
-              roseDark: '#BE4F70',
-              roseLight: '#FCEEF2',
-              lavender: '#8B74BD',
-              lavenderLight: '#F3EFFA',
+            jasmine: {
+              cream: '#FFFDF9',
+              warm: '#FBF4F7',
+              rose: '#E6678A',
+              roseDark: '#C94D70',
+              roseLight: '#FDECEF',
+              lavender: '#9B7EBD',
+              lavenderLight: '#F3EEFA',
+              sage: '#4F775A',
+              sageLight: '#EBF3ED',
             },
           },
         },
@@ -37,117 +39,119 @@
     };
   </script>
 </head>
-<body class="bg-pastel-cream text-stone-800 font-sans antialiased min-h-screen flex flex-col selection:bg-pastel-roseLight selection:text-stone-900">
+<body class="bg-jasmine-cream text-stone-800 font-sans antialiased min-h-screen flex flex-col selection:bg-jasmine-roseLight selection:text-stone-900">
 
   <!-- =========================================================
-       HEADER TOKO JASMINE CRAFT
+       HEADER TOKO JASMINE CRAFT (DENGAN SLOT LOGO TOKO)
        ========================================================= -->
-  <header class="bg-white/95 backdrop-blur-md border-b border-rose-100 sticky top-0 z-30 shadow-xs">
+  <header class="bg-white/95 backdrop-blur-md border-b border-pink-100/90 sticky top-0 z-30 shadow-xs">
     <div class="max-w-[1150px] mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <!-- Logo & Nama Toko -->
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-rose to-pastel-lavender flex items-center justify-center text-white shadow-sm shrink-0">
-            <!-- Ikon Bunga Melati / Handmade -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c1.5 2.5 1.5 5 0 7-1.5-2-1.5-4.5 0-7zM12 21c1.5-2.5 1.5-5 0-7-1.5 2-1.5 4.5 0 7zM3 12c2.5-1.5 5-1.5 7 0-2 1.5-4.5 1.5-7 0zM21 12c-2.5-1.5-5-1.5-7 0 2 1.5 4.5 1.5 7 0z" />
-              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-            </svg>
+        <div class="flex items-center gap-3.5">
+          <!-- Bingkai Logo Header (otomatis menampilkan logo.png atau emblem fallback) -->
+          <div
+            id="header-logo-box"
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-jasmine-roseLight via-white to-jasmine-lavenderLight border border-pink-200/80 p-1.5 flex items-center justify-center shadow-sm shrink-0 overflow-hidden"
+          >
+            <!-- Diisi otomatis lewat JavaScript -->
           </div>
           <div>
-            <h1 id="store-name" class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 leading-tight">
+            <h1 id="store-name" class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 leading-tight">
               Jasmine Craft
             </h1>
-            <p id="store-tagline" class="text-xs text-stone-500 mt-0.5">
+            <p id="store-tagline" class="text-xs sm:text-sm text-stone-500 mt-0.5">
               Handmade Custom Bagcharm Nama &amp; Ganci Lucu
             </p>
           </div>
         </div>
 
-        <!-- Badge Status Open Order -->
-        <div class="hidden sm:flex items-center gap-2 bg-pastel-lavenderLight border border-purple-200/70 text-pastel-lavender px-3.5 py-2 rounded-xl text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-pastel-lavender animate-pulse"></span>
-          <span id="store-hours">Open Order Custom Setiap Hari</span>
+        <!-- Badge Info Custom & WhatsApp -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <span class="inline-flex items-center gap-2 bg-jasmine-roseLight border border-pink-200/80 text-jasmine-roseDark px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-jasmine-rose animate-pulse"></span>
+            <span id="store-hours">Open Order Custom Setiap Hari</span>
+          </span>
         </div>
       </div>
     </div>
   </header>
 
   <!-- =========================================================
-       KONTEN UTAMA (LEBAR MAKSIMAL 1150PX UNTUK CHROMEBOOK/LAPTOP)
+       KONTEN UTAMA
        ========================================================= -->
-  <main class="flex-1 max-w-[1150px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-28">
+  <main class="flex-1 max-w-[1150px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-28">
 
-    <!-- Banner Hero Handmade -->
-    <section class="bg-gradient-to-r from-pastel-rose via-[#CE6A92] to-pastel-lavender rounded-3xl p-5 sm:p-7 text-white shadow-md mb-4 relative overflow-hidden">
-      <div class="relative z-10 max-w-2xl">
-        <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
-          ✨ 100% Handmade &bull; Custom Nama &amp; Warna
-        </span>
-        <h2 class="text-lg sm:text-2xl font-extrabold leading-snug mb-1.5">
-          Bagcharm Pakai Nama &amp; Ganci Custom Sesuai Gayamu!
-        </h2>
-        <p class="text-rose-50/95 text-xs sm:text-sm leading-relaxed">
-          Harga tergantung pesanan karena seluruh produk dibuat <strong>custom</strong> sesuai request. Klik foto untuk melihat ukuran penuh, atau klik <strong>Request Custom</strong> untuk pesan via WhatsApp.
-        </p>
+    <!-- Banner Hero Handmade dengan Emblem Logo Atas -->
+    <section class="bg-gradient-to-br from-jasmine-rose via-[#DC5C80] to-jasmine-lavender rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-4 relative overflow-hidden">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+        <!-- Logo Utama di Bagian Atas Hero -->
+        <div
+          id="hero-logo-box"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/95 border-4 border-white/60 p-2 flex items-center justify-center shadow-xl shrink-0 overflow-hidden mx-auto sm:mx-0"
+        >
+          <!-- Diisi otomatis lewat JavaScript -->
+        </div>
+
+        <div class="text-center sm:text-left max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
+            ✨ 100% Handmade &bull; Bisa Request Nama &amp; Warna
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold leading-snug mb-2">
+            Buat Bagcharm &amp; Ganci Sesuai Gayamu!
+          </h2>
+          <p class="text-pink-50/95 text-sm leading-relaxed">
+            Semua produk dibuat khusus sesuai pesanan (<em>custom</em>). Harga menyesuaikan model, panjang nama, dan aksesoris pilihanmu. Klik foto untuk melihat ukuran penuh atau klik <strong>Request Custom</strong> untuk pesan via WhatsApp.
+          </p>
+        </div>
       </div>
       <!-- Dekorasi lembut -->
-      <div class="hidden sm:block absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-white/15"></div>
-      <div class="hidden sm:block absolute right-24 -top-10 w-28 h-28 rounded-full bg-white/10"></div>
+      <div class="hidden sm:block absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-white/15"></div>
+      <div class="hidden sm:block absolute right-24 -top-12 w-32 h-32 rounded-full bg-jasmine-lavenderLight/20"></div>
     </section>
 
     <!-- =========================================================
-         BANNER KETENTUAN PEMESANAN (WAJIB DP! NO CANCEL!)
+         BANNER KETENTUAN TEGAS #1 (DI BAWAH HERO)
          ========================================================= -->
-    <section
-      aria-label="Ketentuan Pemesanan"
-      class="bg-rose-50 border-2 border-rose-300/90 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 mb-6 shadow-xs flex items-start sm:items-center gap-3.5"
-    >
-      <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">
-          Perhatian &bull; Ketentuan Pemesanan Custom
-        </p>
-        <p class="text-sm sm:text-base font-extrabold text-rose-900 leading-snug mt-0.5">
-          Wajib DP! No Cancel! Cancel = DP Hangus
-        </p>
-      </div>
+    <section class="bg-rose-50 border-2 border-rose-300/90 rounded-2xl px-4 py-3.5 mb-7 flex items-center justify-center gap-2.5 text-center shadow-xs">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <p class="text-xs sm:text-sm font-extrabold tracking-wide text-rose-700 uppercase">
+        Wajib DP! No Cancel! Cancel = DP Hangus
+      </p>
     </section>
 
     <!-- Pencarian & Filter Kategori -->
-    <section class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <!-- Tombol Filter Kategori -->
-      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-        <!-- Diisi otomatis lewat JavaScript -->
-      </div>
-
+    <section class="mb-7 space-y-4">
       <!-- Kolom Pencarian -->
-      <div class="relative w-full sm:w-72">
-        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-stone-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
           </svg>
         </div>
         <input
           id="search-input"
           type="text"
-          placeholder="Cari bagcharm, ganci..."
-          class="w-full pl-10 pr-9 py-2.5 bg-white border border-rose-200/80 rounded-xl text-sm text-stone-800 placeholder-stone-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose transition"
+          placeholder="Cari contoh bagcharm nama, ganci custom..."
+          class="w-full pl-11 pr-10 py-3.5 bg-white border border-pink-200/80 rounded-2xl text-sm sm:text-base text-stone-800 placeholder-stone-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose transition"
         />
         <button
           id="clear-search-btn"
           type="button"
           aria-label="Hapus pencarian"
-          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-600"
+          class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-600"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
+
+      <!-- Tombol Filter Kategori -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <!-- Diisi otomatis lewat JavaScript -->
       </div>
     </section>
 
@@ -158,24 +162,24 @@
         <span id="product-count" class="text-xs sm:text-sm text-stone-500 font-medium">Menampilkan 8 produk</span>
       </div>
 
-      <!-- Grid Kartu Produk: 2 kolom (HP), 3 kolom (Tablet/Chromebook kecil), 4 kolom (Layar besar) -->
+      <!-- Grid Kartu Produk Responsif (2 kolom HP, 3 kolom Chromebook/Tablet, 4 kolom Desktop) -->
       <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
         <!-- Diisi otomatis lewat JavaScript -->
       </div>
 
-      <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
-      <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-3xl border border-rose-100">
-        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pastel-roseLight flex items-center justify-center text-pastel-rose">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <!-- State Kosong Jika Tidak Ditemukan -->
+      <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-pink-100">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-jasmine-roseLight flex items-center justify-center text-jasmine-rose">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <h4 class="text-sm sm:text-base font-bold text-stone-800 mb-1">Produk tidak ditemukan</h4>
-        <p class="text-xs sm:text-sm text-stone-500 mb-4">Coba kata kunci lain atau pilih kategori "Semua".</p>
+        <h4 class="text-base font-bold text-stone-800 mb-1">Produk tidak ditemukan</h4>
+        <p class="text-sm text-stone-500 mb-4">Coba kata kunci lain atau pilih kategori "Semua".</p>
         <button
           id="reset-filter-btn"
           type="button"
-          class="px-4 py-2 rounded-xl bg-pastel-rose hover:bg-pastel-roseDark text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+          class="px-5 py-2.5 rounded-xl bg-jasmine-rose hover:bg-jasmine-roseDark text-white text-sm font-semibold transition shadow-xs"
         >
           Tampilkan Semua Contoh
         </button>
@@ -184,17 +188,17 @@
   </main>
 
   <!-- =========================================================
-       FOOTER TOKO + KETENTUAN PEMESANAN
+       FOOTER (DENGAN KETENTUAN TEGAS #4)
        ========================================================= -->
-  <footer class="bg-white border-t border-rose-100 py-6 mt-auto">
+  <footer class="bg-white border-t border-pink-100 py-6 mt-auto">
     <div class="max-w-[1150px] mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
-      <p class="font-extrabold text-stone-800 text-sm sm:text-base" id="footer-store-name">Jasmine Craft</p>
+      <p class="font-bold text-stone-800" id="footer-store-name">Jasmine Craft</p>
       <p>
         Custom Bagcharm Nama &amp; Ganci Handmade &bull; WhatsApp:
-        <span id="footer-wa-display" class="font-bold text-pastel-rose">0819-0318-1827</span>
+        <span id="footer-wa-display" class="font-semibold text-jasmine-roseDark">0819-0318-1827</span>
       </p>
       <div class="pt-1">
-        <span class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs px-3.5 py-1.5 rounded-full">
+        <span class="inline-block bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[11px] sm:text-xs px-3.5 py-1 rounded-full">
           ⚠️ Wajib DP! No Cancel! Cancel = DP Hangus
         </span>
       </div>
@@ -207,48 +211,46 @@
   <button
     id="floating-cart-btn"
     type="button"
-    class="fixed bottom-5 right-5 z-40 flex items-center gap-3 bg-gradient-to-r from-pastel-rose to-pastel-lavender hover:opacity-95 active:scale-95 text-white px-4 sm:px-5 py-3 rounded-2xl shadow-xl shadow-rose-900/20 transition-all duration-200"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-3 bg-gradient-to-r from-jasmine-rose to-jasmine-lavender hover:opacity-95 active:scale-95 text-white px-5 py-3.5 rounded-2xl shadow-xl shadow-pink-900/20 transition-all duration-200"
   >
     <div class="relative">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
       </svg>
       <span
         id="cart-badge-count"
-        class="absolute -top-2 -right-2.5 bg-stone-900 text-white text-[11px] font-extrabold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow"
+        class="absolute -top-2 -right-2.5 bg-white text-jasmine-roseDark text-xs font-extrabold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow"
       >
         0
       </span>
     </div>
     <div class="text-left leading-tight">
-      <div class="text-[10px] sm:text-[11px] text-rose-100 font-medium">Keranjang Custom</div>
-      <div id="cart-floating-label" class="text-xs sm:text-sm font-bold">0 item</div>
+      <div class="text-[11px] text-pink-100 font-medium">Pesanan Custom</div>
+      <div id="cart-floating-label" class="text-sm font-bold">0 item</div>
     </div>
   </button>
 
   <!-- =========================================================
-       MODAL LIGHTBOX (LIHAT FOTO UKURAN PENUH / FULL-SIZE)
+       MODAL LIGHTBOX (LIHAT FOTO UKURAN PENUH)
        ========================================================= -->
   <div
     id="lightbox-modal"
-    class="hidden fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+    class="hidden fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-xs flex items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
   >
-    <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <div class="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col">
       <!-- Header Lightbox -->
-      <div class="px-5 py-3.5 border-b border-rose-100 flex items-center justify-between gap-3 bg-pastel-cream">
+      <div class="px-5 py-3.5 bg-jasmine-warm border-b border-pink-100 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h3 id="lightbox-title" class="text-sm sm:text-base font-extrabold text-stone-900 truncate">
-            Nama Produk
-          </h3>
-          <p id="lightbox-category" class="text-xs font-semibold text-pastel-lavender">Kategori</p>
+          <span id="lightbox-category" class="text-[11px] font-bold text-jasmine-lavender uppercase tracking-wider">Kategori</span>
+          <h4 id="lightbox-title" class="text-sm sm:text-base font-extrabold text-stone-900 truncate">Nama Produk</h4>
         </div>
         <button
           id="close-lightbox-btn"
           type="button"
-          aria-label="Tutup tampilan penuh"
-          class="w-9 h-9 rounded-full bg-white hover:bg-rose-50 border border-rose-100 text-stone-700 flex items-center justify-center transition shrink-0"
+          aria-label="Tutup foto penuh"
+          class="w-9 h-9 rounded-full bg-white hover:bg-rose-50 text-stone-700 hover:text-rose-600 border border-stone-200 flex items-center justify-center transition shrink-0"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -256,29 +258,29 @@
         </button>
       </div>
 
-      <!-- Area Gambar Full-Size (object-contain agar 100% utuh) -->
-      <div id="lightbox-image-wrap" class="bg-pastel-creamDark/60 flex items-center justify-center p-4 sm:p-6 overflow-hidden flex-1 min-h-[280px] sm:min-h-[380px]">
-        <!-- Diisi otomatis lewat JavaScript -->
+      <!-- Foto Penuh Utuh (object-contain) -->
+      <div id="lightbox-image-container" class="w-full h-[55vh] sm:h-[62vh] bg-jasmine-cream p-4 flex items-center justify-center">
+        <!-- Diisi lewat JS -->
       </div>
 
-      <!-- Footer Lightbox dengan Tombol Cepat Request Custom -->
-      <div class="px-5 py-3.5 border-t border-rose-100 bg-white flex items-center justify-between gap-3">
-        <span class="text-xs font-bold text-pastel-rose bg-pastel-roseLight px-3 py-1.5 rounded-xl">
-          Harga Tergantung Pesanan
+      <!-- Footer Lightbox -->
+      <div class="px-5 py-3.5 bg-white border-t border-pink-100 flex items-center justify-between gap-3">
+        <span class="text-xs font-bold text-jasmine-roseDark bg-jasmine-roseLight px-3 py-1.5 rounded-xl">
+          Harga Custom
         </span>
         <button
           id="lightbox-request-btn"
           type="button"
-          class="px-4 py-2.5 rounded-xl bg-pastel-rose hover:bg-pastel-roseDark text-white text-xs sm:text-sm font-bold transition shadow-xs"
+          class="px-5 py-2.5 rounded-xl bg-jasmine-rose hover:bg-jasmine-roseDark text-white text-xs sm:text-sm font-bold transition shadow-xs"
         >
-          Request Custom Produk Ini
+          Request Custom Model Ini
         </button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MODAL REQUEST CUSTOM PRODUK
+       MODAL REQUEST CUSTOM PRODUK (DENGAN KETENTUAN TEGAS #2)
        ========================================================= -->
   <div
     id="product-modal"
@@ -287,16 +289,16 @@
     aria-modal="true"
   >
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-      <!-- Area Foto Produk di Modal (Utuh object-contain) -->
-      <div class="relative bg-pastel-creamDark/70 border-b border-rose-100">
-        <div id="modal-product-image" class="w-full h-52 sm:h-56 p-3 flex items-center justify-center overflow-hidden">
+      <!-- Area Foto Produk Utuh (object-contain) di Modal -->
+      <div class="relative bg-jasmine-warm border-b border-pink-100">
+        <div id="modal-product-image" class="w-full h-56 sm:h-64 p-4 flex items-center justify-center overflow-hidden">
           <!-- Foto / Fallback diisi lewat JS -->
         </div>
         <button
           id="close-product-modal"
           type="button"
           aria-label="Tutup detail produk"
-          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-stone-700 flex items-center justify-center shadow-md transition"
+          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-stone-700 border border-stone-200/80 flex items-center justify-center shadow-sm transition"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -304,27 +306,27 @@
         </button>
         <span
           id="modal-product-category"
-          class="absolute bottom-3 left-4 bg-white/95 text-pastel-lavender text-xs font-bold px-3 py-1 rounded-full shadow-xs"
+          class="absolute bottom-3 left-4 bg-white/95 text-jasmine-lavender border border-purple-100 text-xs font-bold px-3 py-1 rounded-full shadow-xs"
         >
           Kategori
         </span>
       </div>
 
       <!-- Form Request Custom -->
-      <div class="p-5 overflow-y-auto space-y-3.5">
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
         <div>
-          <h3 id="modal-product-name" class="text-lg font-extrabold text-stone-900 leading-snug">
+          <h3 id="modal-product-name" class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug">
             Nama Produk
           </h3>
-          <p id="modal-product-price" class="inline-block mt-1 text-xs font-bold text-pastel-rose bg-pastel-roseLight px-3 py-1 rounded-full">
-            Harga Custom (Tergantung Pesanan)
+          <p id="modal-product-price" class="inline-block mt-1.5 text-xs sm:text-sm font-bold text-jasmine-roseDark bg-jasmine-roseLight px-3 py-1 rounded-full">
+            Harga Custom (Sesuai Pesanan)
           </p>
-          <p id="modal-product-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2">
+          <p id="modal-product-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2.5">
             Deskripsi produk.
           </p>
         </div>
 
-        <hr class="border-rose-100" />
+        <hr class="border-pink-100" />
 
         <!-- Input Detail Custom -->
         <div class="space-y-3">
@@ -336,7 +338,7 @@
               id="custom-text"
               type="text"
               placeholder="Contoh: JASMINE, Aulia, atau inisial huruf"
-              class="w-full px-3.5 py-2.5 bg-pastel-cream border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose"
+              class="w-full px-3.5 py-2.5 bg-jasmine-cream border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose"
             />
           </div>
 
@@ -348,8 +350,8 @@
               <input
                 id="custom-theme"
                 type="text"
-                placeholder="Contoh: Soft Pink, Lavender, Cream"
-                class="w-full px-3.5 py-2.5 bg-pastel-cream border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose"
+                placeholder="Contoh: Pastel Pink, Lilac, Cream"
+                class="w-full px-3.5 py-2.5 bg-jasmine-cream border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose"
               />
             </div>
 
@@ -357,11 +359,11 @@
               <label for="custom-qty" class="block text-xs font-bold text-stone-700 mb-1">
                 Jumlah Pesanan
               </label>
-              <div class="flex items-center bg-pastel-cream border border-rose-200 rounded-xl overflow-hidden h-[42px]">
+              <div class="flex items-center bg-jasmine-cream border border-stone-300 rounded-xl overflow-hidden h-[42px]">
                 <button
                   id="modal-qty-minus"
                   type="button"
-                  class="w-11 h-full flex items-center justify-center text-stone-700 hover:bg-rose-100/70 font-bold text-base"
+                  class="w-11 h-full flex items-center justify-center text-stone-700 hover:bg-stone-200/70 font-bold text-base"
                 >
                   −
                 </button>
@@ -375,7 +377,7 @@
                 <button
                   id="modal-qty-plus"
                   type="button"
-                  class="w-11 h-full flex items-center justify-center text-pastel-rose hover:bg-pastel-roseLight font-bold text-base"
+                  class="w-11 h-full flex items-center justify-center text-jasmine-roseDark hover:bg-jasmine-roseLight font-bold text-base"
                 >
                   +
                 </button>
@@ -390,17 +392,16 @@
             <textarea
               id="custom-note"
               rows="2"
-              placeholder="Contoh: Tambah charm pita/bunga, model seperti di foto"
-              class="w-full px-3.5 py-2 bg-pastel-cream border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose resize-none"
+              placeholder="Contoh: Tambah charm bunga, pita, atau model seperti di foto"
+              class="w-full px-3.5 py-2 bg-jasmine-cream border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose resize-none"
             ></textarea>
           </div>
         </div>
 
-        <!-- Kotak Catatan Ketentuan DP di dalam Modal Request Custom -->
-        <div class="bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
-          <span class="text-rose-600 text-base shrink-0">⚠️</span>
-          <p class="text-xs font-bold text-rose-800 leading-snug">
-            Ketentuan: Wajib DP! No Cancel! Cancel = DP Hangus
+        <!-- Kotak Ketentuan Tegas #2 (Di Atas Tombol Aksi Modal) -->
+        <div class="bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-center">
+          <p class="text-xs font-extrabold text-rose-700">
+            ⚠️ Ketentuan Order: Wajib DP! No Cancel! Cancel = DP Hangus
           </p>
         </div>
 
@@ -409,23 +410,23 @@
           <button
             id="modal-add-cart-btn"
             type="button"
-            class="flex-1 py-3 px-4 rounded-2xl bg-pastel-rose hover:bg-pastel-roseDark text-white font-bold text-sm transition shadow-sm flex items-center justify-center gap-2"
+            class="flex-1 py-3 px-4 rounded-2xl bg-jasmine-rose hover:bg-jasmine-roseDark text-white font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            Tambah ke Keranjang
+            Masukkan Keranjang
           </button>
 
           <button
             id="modal-direct-wa-btn"
             type="button"
-            class="flex-1 py-3 px-4 rounded-2xl bg-pastel-lavenderLight hover:bg-purple-100 text-pastel-lavender border border-purple-200 font-bold text-sm transition flex items-center justify-center gap-2"
+            class="flex-1 py-3 px-4 rounded-2xl bg-jasmine-lavenderLight hover:bg-[#E7DDF5] text-[#6B4E91] border border-purple-200 font-semibold text-sm transition flex items-center justify-center gap-2"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.031 2C6.502 2 2 6.502 2 12.031c0 1.766.462 3.49 1.339 5.011L2 22l5.105-1.339a9.975 9.975 0 004.926 1.298h.004c5.528 0 10.031-4.502 10.031-10.031S17.56 2 12.031 2zm5.847 14.234c-.246.693-1.434 1.324-1.99 1.406-.512.076-1.175.108-1.894-.12-.436-.139-.998-.324-1.716-.635-3.018-1.304-4.988-4.355-5.138-4.555-.15-.2-1.227-1.632-1.227-3.113 0-1.481.775-2.208 1.05-2.509.275-.3.6-.376.8-.376.2 0 .4.002.575.011.185.009.433-.07.677.516.25.601.85 2.082.925 2.232.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.316.391-.45.525-.15.15-.306.313-.132.613.175.3.777 1.281 1.668 2.075 1.147 1.023 2.114 1.34 2.414 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
             </svg>
-            Pesan via WA
+            Tanya &amp; Pesan WA
           </button>
         </div>
       </div>
@@ -433,7 +434,7 @@
   </div>
 
   <!-- =========================================================
-       DRAWER KERANJANG PESANAN CUSTOM & CHECKOUT WHATSAPP
+       MODAL KERANJANG PESANAN CUSTOM (DENGAN KETENTUAN TEGAS #3)
        ========================================================= -->
   <div
     id="cart-modal"
@@ -443,7 +444,7 @@
   >
     <div class="bg-white w-full sm:max-w-md h-[90vh] sm:h-full rounded-t-3xl sm:rounded-none sm:rounded-l-3xl shadow-2xl flex flex-col overflow-hidden">
       <!-- Header Keranjang -->
-      <div class="px-5 py-4 border-b border-rose-100 flex items-center justify-between bg-pastel-cream">
+      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-jasmine-warm">
         <div>
           <h3 class="text-lg font-extrabold text-stone-900">Keranjang Custom</h3>
           <p class="text-xs text-stone-500">Kirim daftar request ke WhatsApp untuk info harga</p>
@@ -452,7 +453,7 @@
           id="close-cart-modal"
           type="button"
           aria-label="Tutup keranjang"
-          class="w-9 h-9 rounded-full hover:bg-rose-100/70 text-stone-600 flex items-center justify-center transition"
+          class="w-10 h-10 rounded-full hover:bg-pink-100/70 text-stone-600 flex items-center justify-center transition"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -466,10 +467,10 @@
       </div>
 
       <!-- Form Pemesan & Tombol Kirim WA -->
-      <div id="cart-checkout-section" class="border-t border-rose-100 bg-pastel-cream p-5 space-y-3">
-        <div class="bg-white border border-rose-100 rounded-2xl p-3 flex items-center justify-between text-xs sm:text-sm">
+      <div id="cart-checkout-section" class="border-t border-pink-100 bg-jasmine-warm/60 p-5 space-y-3">
+        <div class="bg-white border border-pink-100 rounded-2xl p-3 flex items-center justify-between text-xs sm:text-sm">
           <span class="font-medium text-stone-600">Total Estimasi Harga</span>
-          <span class="font-bold text-pastel-rose">Dikonfirmasi Admin via WA</span>
+          <span class="font-bold text-jasmine-roseDark">Dikonfirmasi Admin via WA</span>
         </div>
 
         <div class="space-y-2.5">
@@ -481,7 +482,7 @@
               id="customer-name"
               type="text"
               placeholder="Contoh: Siti Rahma"
-              class="w-full px-3.5 py-2.5 bg-white border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose"
+              class="w-full px-3.5 py-2.5 bg-white border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose"
             />
           </div>
           <div>
@@ -491,17 +492,16 @@
             <textarea
               id="customer-note"
               rows="2"
-              placeholder="Contoh: Kirim ke Lumajang, dipakai untuk kado"
-              class="w-full px-3.5 py-2 bg-white border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pastel-rose focus:border-pastel-rose resize-none"
+              placeholder="Contoh: Kirim ke Lumajang, dipakai untuk kado hari Minggu"
+              class="w-full px-3.5 py-2 bg-white border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jasmine-rose focus:border-jasmine-rose resize-none"
             ></textarea>
           </div>
         </div>
 
-        <!-- Kotak Catatan Ketentuan DP di dalam Drawer Keranjang -->
-        <div class="bg-rose-50 border border-rose-300 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
-          <span class="text-rose-600 text-base shrink-0">⚠️</span>
-          <p class="text-xs font-extrabold text-rose-800 leading-snug">
-            Wajib DP! No Cancel! Cancel = DP Hangus
+        <!-- Kotak Ketentuan Tegas #3 (Di Atas Tombol Kirim WA) -->
+        <div class="bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2 text-center">
+          <p class="text-[11px] sm:text-xs font-extrabold text-rose-700">
+            ⚠️ Wajib DP! No Cancel! Cancel = DP Hangus
           </p>
         </div>
 
@@ -511,12 +511,12 @@
         <button
           id="checkout-wa-btn"
           type="button"
-          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pastel-rose to-pastel-lavender hover:opacity-95 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2.5"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-jasmine-rose to-jasmine-lavender hover:opacity-95 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2.5"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12.031 2C6.502 2 2 6.502 2 12.031c0 1.766.462 3.49 1.339 5.011L2 22l5.105-1.339a9.975 9.975 0 004.926 1.298h.004c5.528 0 10.031-4.502 10.031-10.031S17.56 2 12.031 2zm5.847 14.234c-.246.693-1.434 1.324-1.99 1.406-.512.076-1.175.108-1.894-.12-.436-.139-.998-.324-1.716-.635-3.018-1.304-4.988-4.355-5.138-4.555-.15-.2-1.227-1.632-1.227-3.113 0-1.481.775-2.208 1.05-2.509.275-.3.6-.376.8-.376.2 0 .4.002.575.011.185.009.433-.07.677.516.25.601.85 2.082.925 2.232.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.316.391-.45.525-.15.15-.306.313-.132.613.175.3.777 1.281 1.668 2.075 1.147 1.023 2.114 1.34 2.414 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
           </svg>
-          Kirim Pesanan via WhatsApp
+          Kirim Pesanan ke WhatsApp
         </button>
       </div>
     </div>
@@ -530,115 +530,186 @@
     class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300"
   >
     <div class="bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-pastel-rose"></span>
+      <span class="w-2 h-2 rounded-full bg-jasmine-rose"></span>
       <span id="toast-message">Ditambahkan ke keranjang</span>
     </div>
   </div>
 
   <!-- =========================================================
-       SCRIPT UTAMA (DATA TOKO & 8 CONTOH PRODUK)
+       SCRIPT UTAMA (DATA TOKO, LOGO, & 8 CONTOH PRODUK)
        ========================================================= -->
   <script>
     /* ===========================================================
-       1. PENGATURAN TOKO JASMINE CRAFT (MUDAH DIEDIT)
+       1. PENGATURAN TOKO JASMINE CRAFT (TERMASUK LOGO TOKO)
+       Tips: Simpan file logomu dengan nama "logo.png" (atau ubah
+       nilai logo di bawah sesuai nama file logomu) di satu folder
+       yang sama dengan index.html.
        =========================================================== */
     const CONFIG_TOKO = {
       nama: "Jasmine Craft",
       tagline: "Handmade Custom Bagcharm Nama & Ganci Lucu",
       jamBuka: "Open Order Custom Setiap Hari",
+      logo: "logo.png", // Ganti dengan nama file logomu (misal: "logo.png" atau "logo.jpg")
       whatsapp: "6281903181827", // Format internasional dari 0819-0318-1827
       whatsappDisplay: "0819-0318-1827",
-      ketentuanDP: "Wajib DP! No Cancel! Cancel = DP Hangus",
     };
 
     /* ===========================================================
        2. DAFTAR KATEGORI
        =========================================================== */
-    const KATEGORI = ["Semua", "Bagcharm", "Ganci"];
+    const KATEGORI = ["Semua", "Bagcharm Custom", "Ganci Custom"];
 
     /* ===========================================================
        3. DAFTAR 8 CONTOH PRODUK (NAMA FILE FOTO PERSIS DARI ZIP)
-       Tips: Pastikan ke-8 file foto ini berada di SATU FOLDER
-       yang sama dengan file index.html ini.
        =========================================================== */
     const DAFTAR_PRODUK = [
       {
         id: 1,
-        nama: "Bagcharm Custom Nama #1",
-        kategori: "Bagcharm",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 1",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 6,000 (Tergantung Pesanan)",
         badge: "Custom Nama",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.43.jpeg",
+        foto: "Model 1.jpeg",
         deskripsi:
           "Bagcharm custom handmade pakai nama dengan manik-manik cantik. Harga menyesuaikan panjang nama, warna, dan aksesoris pilihanmu.",
       },
       {
         id: 2,
-        nama: "Bagcharm Custom Nama #2",
-        kategori: "Bagcharm",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 2",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 16,000 (Tergantung Pesanan)",
         badge: "Best Seller",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.43 (1).jpeg",
+        foto: "Model 2.jpeg",
         deskripsi:
           "Gantungan tas (bagcharm) custom lucu yang cocok untuk tas sekolah, kuliah, atau hadiah sahabat. Bisa request kombinasi warna pastel maupun bold.",
       },
       {
         id: 3,
-        nama: "Ganci Custom Lucu #3",
-        kategori: "Ganci",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 3A",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 39,000 (Tergantung Pesanan)",
         badge: "Handmade",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.44.jpeg",
+        foto: "Model 3A",
         deskripsi:
           "Gantungan kunci (ganci) custom handmade dengan detail rapi dan estetik. Cocok untuk kunci motor, kamar, atau souvenir. Harga tergantung pesanan.",
       },
       {
         id: 4,
-        nama: "Bagcharm Custom Nama #4",
-        kategori: "Bagcharm",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 3B",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 39,000 (Tergantung Pesanan)",
         badge: "Custom Nama",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.44 (1).jpeg",
+        foto: "Model 3B.jpeg",
         deskripsi:
           "Model bagcharm custom dengan pilihan charm manis yang bisa dipadukan dengan nama atau inisialmu. Konsultasi warna dan harga langsung via WA.",
       },
       {
         id: 5,
-        nama: "Ganci Custom Estetik #5",
-        kategori: "Ganci",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 3C",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 39,000 (Tergantung Pesanan)",
         badge: "Favorit",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.44 (2).jpeg",
+        foto: "Model 3C.jpeg",
         deskripsi:
           "Ganci custom unik buatan tangan Jasmine Craft. Bisa pesan satuan maupun banyak untuk kado atau souvenir dengan pilihan warna sesuai selera.",
       },
       {
         id: 6,
-        nama: "Bagcharm Custom Nama #6",
-        kategori: "Bagcharm",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 4A",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 80,000 (Tergantung Pesanan)",
         badge: "Best Seller",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.44 (3).jpeg",
+        foto: "Model 4A.jpeg",
         deskripsi:
           "Bagcharm custom pakai nama yang bikin tas makin gemas dan personal. Harga fleksibel menyesuaikan tingkat kerumitan dan aksesoris pilihanmu.",
       },
       {
         id: 7,
-        nama: "Ganci Custom Handmade #7",
-        kategori: "Ganci",
-        hargaTeks: "Harga Custom (Tergantung Pesanan)",
+        nama: "Model 4B",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 55,500 (Tergantung Pesanan)",
         badge: "Handmade",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.45.jpeg",
+        foto: "Model 4B.jpeg",
         deskripsi:
           "Gantungan kunci custom lucu dengan sentuhan handmade yang rapi. Bisa tambah nama, inisial, atau charm favoritmu sesuai request.",
       },
       {
         id: 8,
-        nama: "Bagcharm Custom Nama #8",
-        kategori: "Bagcharm",
+        nama: "Model 5",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 48,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 5.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 9,
+        nama: "Model 6",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 57,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 6.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 10,
+        nama: "Model 7",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 26,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 7.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 11,
+        nama: "Model 8",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 37,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 8",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 12,
+        nama: "Model 9",
+        kategori: "Bagcharm or Strap Phone",
         hargaTeks: "Harga Custom (Tergantung Pesanan)",
         badge: "Custom Nama",
-        foto: "WhatsApp Image 2026-12-08 at 20.51.45 (1).jpeg",
+        foto: "Model 9.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 13,
+        nama: "Model 10",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 29,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 10.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 14,
+        nama: "Model 11",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "Rp. 46,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 12.jpeg",
+        deskripsi:
+          "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
+      },
+      {
+        id: 15,
+        nama: "Model 12",
+        kategori: "Bagcharm or Strap Phone",
+        hargaTeks: "29,500 (Tergantung Pesanan)",
+        badge: "Custom Nama",
+        foto: "Model 12.jpeg",
         deskripsi:
           "Pilihan model bagcharm custom estetik dari Jasmine Craft. Klik untuk mengisi request nama, warna, dan jumlah pesanan langsung ke WhatsApp.",
       },
@@ -649,7 +720,7 @@
        =========================================================== */
     let activeCategory = "Semua";
     let searchQuery = "";
-    let cart = []; // Format: { cartKey, productId, nama, kategori, foto, customNama, customTema, qty, catatan }
+    let cart = [];
     let selectedProductId = null;
     let lightboxProductId = null;
     let toastTimeout = null;
@@ -672,21 +743,36 @@
       }, 2300);
     }
 
-    // Fallback elegan jika foto lokal belum satu folder (saat mode Preview)
+    // Fallback emblem SVG bunga melati cantik jika file logo.png belum ada di folder
+    function handleLogoError(imgEl, sizeType) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      const iconSize = sizeType === "hero" ? "w-10 h-10" : "w-6 h-6";
+      parent.innerHTML = `
+        <div class="w-full h-full rounded-full bg-gradient-to-br from-jasmine-rose to-jasmine-lavender flex flex-col items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="${iconSize}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c1.5 2.5 1.5 5 0 7-1.5-2-1.5-4.5 0-7zM12 21c1.5-2.5 1.5-5 0-7-1.5 2-1.5 4.5 0 7zM3 12c2.5-1.5 5-1.5 7 0-2 1.5-4.5 1.5-7 0zM21 12c-2.5-1.5-5-1.5-7 0 2 1.5 4.5 1.5 7 0z" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // Fallback estetik jika foto produk lokal belum satu folder
     function handleImageError(imgEl, filename) {
       const parent = imgEl.parentElement;
       if (!parent) return;
       parent.innerHTML = `
-        <div class="w-full h-full rounded-xl bg-gradient-to-br from-pastel-roseLight via-pastel-cream to-pastel-lavenderLight flex flex-col items-center justify-center p-3 text-center">
-          <div class="w-10 h-10 rounded-xl bg-white/90 text-pastel-rose flex items-center justify-center shadow-xs mb-2">
+        <div class="w-full h-full rounded-2xl bg-gradient-to-br from-jasmine-roseLight via-jasmine-warm to-jasmine-lavenderLight flex flex-col items-center justify-center p-3 text-center">
+          <div class="w-10 h-10 rounded-xl bg-white/90 text-jasmine-rose flex items-center justify-center shadow-xs mb-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <p class="text-[10px] sm:text-[11px] font-bold text-stone-700 leading-snug break-all">
+          <p class="text-[11px] font-bold text-stone-700 leading-snug break-all max-w-[94%]">
             ${escapeHtml(filename)}
           </p>
-          <p class="text-[9px] sm:text-[10px] text-stone-500 mt-1 leading-tight">
+          <p class="text-[10px] text-stone-500 mt-1 leading-tight">
             Muncul otomatis saat satu folder dengan index.html
           </p>
         </div>
@@ -694,7 +780,7 @@
     }
 
     /* ===========================================================
-       5. RENDER INFO TOKO, KATEGORI, & GALERI PRODUK
+       5. RENDER HEADER, LOGO TOKO, KATEGORI, & DAFTAR PRODUK
        =========================================================== */
     function initStoreInfo() {
       document.title = `${CONFIG_TOKO.nama} — Katalog Online Custom`;
@@ -703,6 +789,26 @@
       document.getElementById("store-hours").textContent = CONFIG_TOKO.jamBuka;
       document.getElementById("footer-store-name").textContent = CONFIG_TOKO.nama;
       document.getElementById("footer-wa-display").textContent = CONFIG_TOKO.whatsappDisplay;
+
+      // Render Logo Toko di Header dan Banner Atas (Hero) menggunakan object-contain
+      const logoSrc = encodeURI(CONFIG_TOKO.logo);
+      document.getElementById("header-logo-box").innerHTML = `
+        <img
+          src="${logoSrc}"
+          alt="Logo ${escapeHtml(CONFIG_TOKO.nama)}"
+          onerror="handleLogoError(this, 'header')"
+          class="w-full h-full object-contain rounded-xl"
+        />
+      `;
+
+      document.getElementById("hero-logo-box").innerHTML = `
+        <img
+          src="${logoSrc}"
+          alt="Logo ${escapeHtml(CONFIG_TOKO.nama)}"
+          onerror="handleLogoError(this, 'hero')"
+          class="w-full h-full object-contain rounded-full"
+        />
+      `;
     }
 
     function renderCategories() {
@@ -715,8 +821,8 @@
             onclick="selectCategory('${kat}')"
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
               isActive
-                ? "bg-pastel-rose text-white shadow-xs"
-                : "bg-white text-stone-600 border border-rose-200/80 hover:border-pastel-rose hover:text-pastel-rose"
+                ? "bg-jasmine-rose text-white shadow-xs"
+                : "bg-white text-stone-600 border border-pink-200/80 hover:border-jasmine-rose/60 hover:text-jasmine-roseDark"
             }"
           >
             ${kat}
@@ -761,50 +867,61 @@
           const encodedSrc = encodeURI(produk.foto);
           const safeFilename = produk.foto.replace(/'/g, "\\'");
           return `
-            <article class="group bg-white rounded-2xl sm:rounded-3xl border border-rose-100 shadow-xs hover:shadow-md hover:border-rose-200 transition-all duration-200 overflow-hidden flex flex-col">
-              <!-- Area Foto Produk: aspect-square + object-contain agar foto UTUH 100% tanpa terpotong -->
+            <article
+              class="group bg-white rounded-3xl border border-pink-100/90 shadow-xs hover:shadow-md hover:border-jasmine-rose/50 transition-all duration-200 overflow-hidden flex flex-col"
+            >
+              <!-- Area Foto Utuh 100% (object-contain) — Klik untuk Lightbox -->
               <div
                 onclick="openLightbox(${produk.id})"
-                title="Klik untuk melihat foto ukuran penuh"
-                class="relative aspect-square bg-pastel-creamDark/60 p-2.5 sm:p-3 flex items-center justify-center cursor-zoom-in overflow-hidden"
+                title="Klik untuk memperbesar foto"
+                class="relative aspect-square w-full bg-gradient-to-br from-jasmine-warm via-white to-jasmine-lavenderLight/40 p-3 sm:p-4 flex items-center justify-center overflow-hidden cursor-zoom-in border-b border-pink-100/70"
               >
                 <img
                   src="${encodedSrc}"
                   alt="${escapeHtml(produk.nama)}"
                   loading="lazy"
                   onerror="handleImageError(this, '${safeFilename}')"
-                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
+                  class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
                 />
                 ${
                   produk.badge
-                    ? `<span class="absolute top-2.5 left-2.5 bg-white/95 text-stone-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs border border-rose-100">${escapeHtml(produk.badge)}</span>`
+                    ? `<span class="absolute top-2.5 left-2.5 bg-white/95 text-jasmine-roseDark border border-pink-100 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">${escapeHtml(produk.badge)}</span>`
                     : ""
                 }
-                <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-pastel-lavender text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+                <span class="absolute bottom-2.5 left-2.5 bg-jasmine-lavender/90 text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
                   ${escapeHtml(produk.kategori)}
+                </span>
+                <!-- Ikon Perbesar Foto -->
+                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 text-stone-600 flex items-center justify-center shadow-xs opacity-80 group-hover:opacity-100 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15zM10 7v6m-3-3h6" />
+                  </svg>
                 </span>
               </div>
 
               <!-- Info Produk -->
-              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <h4 class="font-bold text-stone-900 text-xs sm:text-sm leading-snug line-clamp-1">
+                  <h4
+                    onclick="openProductModal(${produk.id})"
+                    class="font-bold text-stone-900 text-sm sm:text-base leading-snug group-hover:text-jasmine-roseDark transition-colors cursor-pointer"
+                  >
                     ${escapeHtml(produk.nama)}
                   </h4>
-                  <p class="text-[11px] sm:text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">
+                  <p class="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">
                     ${escapeHtml(produk.deskripsi)}
                   </p>
                 </div>
 
-                <!-- Label Harga & Tombol Request Custom -->
-                <div class="pt-2.5 border-t border-rose-50 flex flex-col gap-2">
-                  <span class="text-[10px] sm:text-[11px] font-bold text-pastel-rose">
-                    Harga Custom (Sesuai Pesanan)
+                <!-- Label Harga Custom & Tombol Request -->
+                <div class="pt-2.5 border-t border-pink-50 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-jasmine-roseDark bg-jasmine-roseLight px-2.5 py-1 rounded-lg text-center">
+                    Harga Custom
                   </span>
                   <button
                     type="button"
                     onclick="openProductModal(${produk.id})"
-                    class="w-full py-2 px-3 rounded-xl bg-pastel-rose hover:bg-pastel-roseDark active:scale-[0.98] text-white text-xs font-bold transition shadow-xs"
+                    class="w-full xl:w-auto px-3 py-2 rounded-xl bg-jasmine-rose hover:bg-jasmine-roseDark active:scale-95 text-white text-xs font-semibold transition shadow-xs"
                   >
                     Request Custom
                   </button>
@@ -827,14 +944,14 @@
       const encodedSrc = encodeURI(produk.foto);
       const safeFilename = produk.foto.replace(/'/g, "\\'");
 
-      document.getElementById("lightbox-title").textContent = produk.nama;
       document.getElementById("lightbox-category").textContent = produk.kategori;
-      document.getElementById("lightbox-image-wrap").innerHTML = `
+      document.getElementById("lightbox-title").textContent = produk.nama;
+      document.getElementById("lightbox-image-container").innerHTML = `
         <img
           src="${encodedSrc}"
           alt="${escapeHtml(produk.nama)}"
           onerror="handleImageError(this, '${safeFilename}')"
-          class="max-w-full max-h-[65vh] object-contain rounded-2xl shadow-sm"
+          class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-sm"
         />
       `;
 
@@ -856,15 +973,17 @@
       if (!produk) return;
 
       selectedProductId = id;
+      const modal = document.getElementById("product-modal");
+      const imgContainer = document.getElementById("modal-product-image");
       const encodedSrc = encodeURI(produk.foto);
       const safeFilename = produk.foto.replace(/'/g, "\\'");
 
-      document.getElementById("modal-product-image").innerHTML = `
+      imgContainer.innerHTML = `
         <img
           src="${encodedSrc}"
           alt="${escapeHtml(produk.nama)}"
           onerror="handleImageError(this, '${safeFilename}')"
-          class="w-full h-full object-contain rounded-xl"
+          class="max-w-full max-h-full w-auto h-full object-contain rounded-2xl"
         />
       `;
 
@@ -873,13 +992,12 @@
       document.getElementById("modal-product-price").textContent = produk.hargaTeks;
       document.getElementById("modal-product-desc").textContent = produk.deskripsi;
 
-      // Reset form custom
       document.getElementById("custom-text").value = "";
       document.getElementById("custom-theme").value = "";
       document.getElementById("custom-qty").value = 1;
       document.getElementById("custom-note").value = "";
 
-      document.getElementById("product-modal").classList.remove("hidden");
+      modal.classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
     }
 
@@ -934,7 +1052,7 @@
       if (detail.customNama) pesan += `*Request Nama/Tulisan:* ${detail.customNama}\n`;
       if (detail.customTema) pesan += `*Warna/Tema:* ${detail.customTema}\n`;
       if (detail.catatan) pesan += `*Catatan:* ${detail.catatan}\n`;
-      pesan += `\n(Saya memahami ketentuan: ${CONFIG_TOKO.ketentuanDP})\n`;
+      pesan += `\n_(Saya memahami ketentuan: Wajib DP! No Cancel! Cancel = DP Hangus)_\n`;
       pesan += `Mohon info estimasi harga & proses pengerjaannya ya. Terima kasih!`;
 
       const url = `https://wa.me/${CONFIG_TOKO.whatsapp}?text=${encodeURIComponent(pesan)}`;
@@ -972,13 +1090,13 @@
       if (cart.length === 0) {
         container.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-            <div class="w-14 h-14 rounded-2xl bg-pastel-roseLight flex items-center justify-center text-pastel-rose mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <div class="w-16 h-16 rounded-2xl bg-jasmine-roseLight flex items-center justify-center text-jasmine-rose mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
             </div>
-            <p class="font-bold text-stone-800 text-sm sm:text-base">Keranjang masih kosong</p>
-            <p class="text-xs sm:text-sm text-stone-500 mt-1">Pilih contoh Bagcharm atau Ganci untuk mulai request custom.</p>
+            <p class="font-bold text-stone-800 text-base">Keranjang masih kosong</p>
+            <p class="text-sm text-stone-500 mt-1">Pilih contoh Bagcharm atau Ganci untuk mulai request custom.</p>
           </div>
         `;
         checkoutSection.classList.add("hidden");
@@ -989,11 +1107,11 @@
       container.innerHTML = cart
         .map(
           (item) => `
-          <div class="bg-pastel-cream border border-rose-100 rounded-2xl p-3.5 space-y-2">
+          <div class="bg-jasmine-cream border border-pink-100 rounded-2xl p-3.5 space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <h4 class="font-bold text-stone-900 text-sm">${escapeHtml(item.nama)}</h4>
-                <span class="text-[11px] font-semibold text-pastel-lavender">${escapeHtml(item.kategori)}</span>
+                <span class="text-[11px] font-semibold text-jasmine-lavender">${escapeHtml(item.kategori)}</span>
               </div>
               <button
                 type="button"
@@ -1007,20 +1125,22 @@
               </button>
             </div>
 
-            <div class="text-xs text-stone-600 space-y-0.5 bg-white rounded-xl p-2.5 border border-rose-50">
+            <!-- Rincian Custom -->
+            <div class="text-xs text-stone-600 space-y-0.5 bg-white rounded-xl p-2.5 border border-pink-50">
               <p><span class="font-semibold text-stone-700">Nama/Tulisan:</span> ${item.customNama ? escapeHtml(item.customNama) : "<em>Belum diisi</em>"}</p>
               <p><span class="font-semibold text-stone-700">Warna/Tema:</span> ${item.customTema ? escapeHtml(item.customTema) : "<em>Sesuai contoh</em>"}</p>
               ${item.catatan ? `<p><span class="font-semibold text-stone-700">Catatan:</span> ${escapeHtml(item.catatan)}</p>` : ""}
             </div>
 
+            <!-- Kontrol Jumlah -->
             <div class="flex items-center justify-between pt-1">
-              <span class="text-[11px] font-semibold text-pastel-rose">Harga sesuai pesanan</span>
-              <div class="flex items-center bg-white border border-rose-200 rounded-xl overflow-hidden">
+              <span class="text-[11px] font-semibold text-jasmine-roseDark">Harga sesuai pesanan</span>
+              <div class="flex items-center bg-white border border-pink-100 rounded-xl overflow-hidden">
                 <button
                   type="button"
                   onclick="updateCartQty('${item.cartKey}', -1)"
                   aria-label="Kurangi jumlah"
-                  class="w-8 h-7 flex items-center justify-center text-stone-600 hover:bg-rose-50 font-bold"
+                  class="w-8 h-7 flex items-center justify-center text-stone-600 hover:bg-stone-100 font-bold"
                 >
                   −
                 </button>
@@ -1029,7 +1149,7 @@
                   type="button"
                   onclick="updateCartQty('${item.cartKey}', 1)"
                   aria-label="Tambah jumlah"
-                  class="w-8 h-7 flex items-center justify-center text-pastel-rose hover:bg-pastel-roseLight font-bold"
+                  class="w-8 h-7 flex items-center justify-center text-jasmine-roseDark hover:bg-jasmine-roseLight font-bold"
                 >
                   +
                 </button>
@@ -1088,7 +1208,7 @@
       if (catatanUmum) {
         pesan += `*Catatan/Alamat:* ${catatanUmum}\n`;
       }
-      pesan += `\n(Saya memahami ketentuan: ${CONFIG_TOKO.ketentuanDP})\n`;
+      pesan += `\n_(Saya memahami ketentuan: Wajib DP! No Cancel! Cancel = DP Hangus)_\n`;
       pesan += `Mohon info total harga dan estimasi pengerjaannya ya. Terima kasih!`;
 
       const waUrl = `https://wa.me/${CONFIG_TOKO.whatsapp}?text=${encodeURIComponent(pesan)}`;
@@ -1130,15 +1250,15 @@
         renderProducts();
       });
 
-      // Lightbox
+      // Lightbox foto penuh
       document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
       document.getElementById("lightbox-modal").addEventListener("click", (e) => {
         if (e.target.id === "lightbox-modal") closeLightbox();
       });
       document.getElementById("lightbox-request-btn").addEventListener("click", () => {
-        const id = lightboxProductId;
+        const targetId = lightboxProductId;
         closeLightbox();
-        if (id) openProductModal(id);
+        if (targetId) openProductModal(targetId);
       });
 
       // Modal detail & request custom
@@ -1162,7 +1282,7 @@
       document.getElementById("modal-add-cart-btn").addEventListener("click", addCurrentModalToCart);
       document.getElementById("modal-direct-wa-btn").addEventListener("click", orderCurrentModalDirectWA);
 
-      // Drawer keranjang
+      // Modal keranjang
       document.getElementById("floating-cart-btn").addEventListener("click", openCartModal);
       document.getElementById("close-cart-modal").addEventListener("click", closeCartModal);
       document.getElementById("cart-modal").addEventListener("click", (e) => {
